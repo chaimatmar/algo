@@ -1,0 +1,29 @@
+ALGORITHM checkpoint
+VAR
+    mots : CHAR;
+    long, nb, nbVoy : INTEGER;
+BEGIN
+    long := 0;
+    nb := 1;
+    nbVoy := 0;
+
+    REPEAT
+        READ(mots);
+        IF (mots <> '.') THEN
+            long := long + 1;
+        END_IF;
+
+        IF (mots = ' ') THEN
+            nb := nb + 1;
+        END_IF;
+
+        IF (mots = 'A') OR (mots = 'E') OR (mots = 'I') OR (mots = 'O') OR (mots = 'U') THEN
+            nbVoy := nbVoy + 1;
+        END_IF;
+
+    UNTIL (mots = '.');
+
+    write("Longueur de la phrase : ", long);
+    write("Nbr de mots : ", nb);
+    write("Nbr de voyelles : ", nbVoy);
+END
